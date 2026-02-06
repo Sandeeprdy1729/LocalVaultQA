@@ -1,6 +1,9 @@
-# LocalVaultQA 🔐
+# LocalVaultQA
 
 **LocalVaultQA** is a privacy-first, verified, and high-performance **Local RAG (Retrieval-Augmented Generation)** application. It leverages **Ollama** for state-of-the-art local LLMs and embeddings, and **Cosdata** as a lightweight, blazing-fast vector database with Hybrid Search capabilities.
+
+<img width="1642" height="1281" alt="Screenshot at Feb 06 11-57-36" src="https://github.com/user-attachments/assets/d091a26e-b811-48a5-a751-d97165125f3c" />
+
 
 ## 🏗️ Architecture
 
@@ -9,17 +12,17 @@ The system is designed for simplicity and performance, running entirely on your 
 ```mermaid
 graph TD
     User[User] -->|Interacts| UI[Streamlit UI]
-    UI -->|Uploads PDF| RAG[RAG Engine (Python)]
+    UI -->|Uploads PDF| RAG[RAG Engine]
     UI -->|Queries| RAG
 
     subgraph "Local Infrastructure"
-        RAG -->|Generates Embeddings| Ollama[Ollama (nomic-embed-text)]
-        RAG -->|Generates Answer| OllamaLLM[Ollama (llama3.2:3b)]
+        RAG -->|Generates Embeddings| Ollama[Ollama]
+        RAG -->|Generates Answer| OllamaLLM[Ollama]
         RAG -->|Stores/Retrieves Vectors| Cosdata[Cosdata Vector DB]
     end
 
-    Cosdata -->|Dense Index (HNSW)| Storage[(Vector Storage)]
-    Cosdata -->|Sparse Index (BM25)| Storage
+    Cosdata -->|Dense Index | Storage[(Vector Storage)]
+    Cosdata -->|Sparse Index | Storage
 ```
 
 ## ✨ Features
@@ -36,13 +39,13 @@ graph TD
 - **Docker** & **Docker Compose**
 - **Python 3.10+**
 - **Ollama** (Running locally)
-  - Pull models: `ollama pull llama3.2:3b` and `ollama pull nomic-embed-text`
+  - Pull models: `ollama pull gemma3:12b` and `ollama pull nomic-embed-text`
 
 ### Installation
 
 1.  **Clone the repository**
     ```bash
-    git clone https://github.com/yourusername/localvaultqa.git
+    git clone https://github.com/harishkotra/localvaultqa.git
     cd localvaultqa
     ```
 
