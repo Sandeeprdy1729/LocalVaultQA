@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  cosdata:
+    image: cosdataio/cosdata:latest
+    container_name: cosdata
+    ports:
+      - "8443:8443"
+    environment:
+      - COSDATA_API_KEY=my_secure_password
+      - COSDATA_ADMIN_PASSWORD=my_secure_password
+      - QDRANT__SERVICE__API_KEY=my_secure_password # Just in case it's Qdrant based?
+      - COSDATA_USER=admin
+      - COSDATA_PASSWORD=my_secure_password
+    volumes:
+      - ./start_cosdata.sh:/opt/cosdata/bin/start-cosdata
+    # Default command calls start-cosdata, which is now ours.
+    restart: unless-stopped

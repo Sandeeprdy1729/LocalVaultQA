@@ -1,0 +1,6 @@
+streamlit
+cosdata-sdk
+ollama
+pypdf2
+sentence-transformers
+numpy
